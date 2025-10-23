@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>ISocom - {{user.username}}</title>
+</head>
+
+<body>
+    <div class="main">
+        <div class="left">
+            <div class="bar">
+                <ul>
+                    <li class="menu" id="menu"><i class="fa-solid fa-bars"></i><span></span></li>
+                    <li><a href="/home"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+                    <li><a href="/chat"><i class="fa-solid fa-comment"></i><span>Chat</span></a></li>
+                    <li><a href="/profile"><i class="fa-solid fa-user"></i><span>Profile</span></a></li>
+                    <li><a href="/posts"><i class="fa-solid fa-camera"></i><span>Posts</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-video"></i><span>Videos</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-film"></i><span>Shorts</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-user-group"></i><span>Friends</span></a></li>
+                    <li><a href="/studio"><i class="fa-solid fa-plus"></i><span>Create</span></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="p-right">
+            <div class="ph-na-bio">
+                <div class="ph-img">
+                    <img src="{{user.profile_url}}" alt="" class="profile_photo_user">
+                </div>
+                <div class="na-bio-text">
+                    <h2>
+                        {{user.username}}
+                        <button class="{{m_f}}" id="followbtn"
+                            data-email="{{user.email}}" onclick="followUser(this)">
+                            <!-- {{ "Following" if is_following else "Follow" }} -->
+                            {{m_f}}
+                        </button>
+
+
+                        <!-- <button class="msg" id="msg">Message</button> -->
+                    </h2>
+                    <div class="po-fo">
+                        <h3>{{total_posts}} Posts</h3>
+                        <h3>{{followers}} Followers</h3>
+                        <h3>{{following}} Following</h3>
+                    </div>
+                    <h3 class="bio">{{bio}}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://kit.fontawesome.com/049b195a91.js" crossorigin="anonymous"></script>
+<script src="/static/js/script.js"></script>
+
+</html>

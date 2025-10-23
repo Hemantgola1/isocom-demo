@@ -1,0 +1,781 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background: linear-gradient(to right, rgb(84, 0, 115), rgb(0, 0, 65), rgb(0, 95, 122));
+    color: white;
+    font-family: 'Ubuntu', sans-serif;
+    /* height: 100%; */
+}
+.container{
+    display: flex;
+    height: 350px;
+    width: 80%;
+    margin-left: 10%;
+    margin-top: 12%;
+    background: rgba(255, 255, 255, 0.15); /* transparent white layer */
+    backdrop-filter: blur(10px); /* blur behind */
+    -webkit-backdrop-filter: blur(10px); /* for Safari */
+    border-radius: 30px;
+    /* border: 3px 3px solid white; */
+    /* filter: blur(3px); */
+}
+.text{
+    width: 30%;
+}
+.form{
+    width: 70%;
+    text-align: center;
+}
+.text h2, .text h3{
+    margin-left: 50px;
+    margin-top: 30px;
+}
+.form input{
+    height: 45px;
+    width: 70%;
+    margin-top: 30px;
+    padding: 0px 10px;
+    border-radius: 10px;
+    background-color: transparent;
+    border: none;
+    color: white;
+}
+.form button{
+    height: 40px;
+    width: 200px;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: white;
+    background-color: transparent;
+    border: 1px solid white;
+    cursor: pointer;
+}
+.line{
+    height: 1px;
+    background-color: white;
+    width: 70%;
+    margin: 10px 15%;
+}
+.nothave{
+    margin-top: 20px;
+}
+.nothave a{
+    color: white;
+    text-decoration: none;
+}
+.nothave a:hover{
+    text-decoration: underline;
+}
+.containersignup{
+    display: flex;
+    height: 680px;
+    width: 80%;
+    margin-left: 10%;
+    margin-top: 1%;
+    background: rgba(255, 255, 255, 0.15); /* transparent white layer */
+    backdrop-filter: blur(10px); /* blur behind */
+    -webkit-backdrop-filter: blur(10px); /* for Safari */
+    border-radius: 30px;
+}
+.containersignup .line{
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+.containersignup select{
+    height: 45px;
+    width: 70%;
+    margin-top: 10px;
+    padding: 0px 10px;
+    border-radius: 10px;
+    background-color: transparent;
+    border: none;
+    color: white;
+}
+.containersignup h4{
+    margin-top: 10px;
+}
+.main{
+    display: flex;
+    /* height: 728px; */
+    min-height: 100vh;
+    /* overflow: hidden; */
+}
+.left i{
+    color: white;
+    /* height: 40px; */
+    margin: 20px 30px;
+}
+.left{
+    width: 5%;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.3);
+    height: 100vh;
+    transition: width 0.3s ease; /* smooth width animation */
+    /* overflow: hidden; */
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+.right{
+    width: 95%;
+    height: 100%;
+}
+.left ul li span {
+    white-space: nowrap;
+    opacity: 0;
+    /* height: 10px; */
+    transition: opacity 0.3s;
+}
+.left ul li a{
+    text-decoration: none;
+    color: white;
+}
+.left.expanded ul li span {
+    opacity: 1; /* show text when expanded */
+}
+.left ul {
+    list-style: none;
+}
+.left.expanded {
+    width: 15%; /* expanded width */
+}
+.nav-list ul{
+    display: flex;
+    list-style: none;
+}
+.nav-list ul li a{
+    text-decoration: none;
+    color: white;
+}
+.profile_photo img{
+    height: 50px;
+    border-radius: 50%;
+    margin: -15px 20px;
+}
+/* .nav-list ul form{
+    display: none;
+} */
+.nav-list ul form input{
+    height: 0px;
+    width: 700px;
+    margin: 15px;
+    padding: 0px 10px;
+    border-radius: 20px;
+    border: 1px solid white;
+    color: white;
+    background-color: transparent;
+    opacity: 0;
+    transition: opacity 0.3s;
+    transition: height 0.3s;
+}
+.nav{
+    width: 85%;
+    position: fixed;
+    right: 0;
+    top: 0;
+    /* background-color: rgba(0, 0, 0, 0.3); */
+    background: linear-gradient(to right, rgb(116, 0, 158), rgb(34, 0, 85), rgb(0, 159, 180));
+    height: 80px;
+    border-radius: 0px 0px 0px 20px;
+}
+.theLogo{
+    font-size: 20px;
+    margin: 25px !important;
+}
+.nav-list ul li{
+    margin: 30px 20px;
+}
+.name{
+    margin: 30px -20px !important;
+    cursor: pointer;
+}
+.nav-list ul form input.on{
+    opacity: 1;
+    height: 40px;
+}
+.idsearcher{
+    background-color: rgba(0, 0, 0, 0.3);
+    width: 350px;
+    height: 80vh;
+    text-align: center;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px 0px 0px 0px;
+}
+.idsearcher h4{
+    margin: 20px 0px;
+}
+.searchid{
+    height: 30px;
+    width: 80%;
+    padding: 0px 10px;
+    border: 1px solid white;
+    border-radius: 20px;
+    color: white;
+    background-color: transparent;
+}
+.result-item{
+    height: 50px;
+    width: 100%;
+    margin: 10px 0px;
+    text-align: left;
+}
+.result-item img{
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid white;
+    margin: 5px 10px;
+    margin-left: 30px;
+}
+.result-item span{
+    margin: 10px 5px;
+}
+.result-item span a{
+    text-decoration: none;
+    color: white;
+}
+.search-results{
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+.search-results::-webkit-scrollbar-thumb {
+    background-color: #666;
+    border-radius: 10px;
+}
+.search-results::-webkit-scrollbar-thumb:hover {
+    background-color: #888;
+}
+.p-right{
+    width: 95%;
+}
+.ph-na-bio{
+    display: flex;
+}
+.ph-img img{
+    height: 150px;
+    border-radius: 50%;
+    border: 1px solid white;
+    margin: 30px;
+}
+.ph-img{
+    width: 30%;
+    text-align: right;
+}
+.na-bio-text{
+    width: 70%;
+}
+.na-bio-text h2, h3{
+    margin-top: 40px;
+    margin-left: 40px;
+}
+.na-bio-text h3{
+    color: rgb(205, 205, 205);
+    font-size: 15px;
+}
+.Follow{
+    height: 35px;
+    width: 120px;
+    border: 1px solid white;
+    background-color: transparent;
+    border-radius: 10px;
+    color: white;
+    margin-left: 30px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    transform: scale(1);
+}
+.Follow:hover{
+    transform: scale(1.1);
+}
+.Following{
+    height: 35px;
+    width: 120px;
+    border: 1px solid white;
+    background-color: transparent;
+    border-radius: 10px;
+    color: white;
+    margin-left: 30px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    transform: scale(1);
+}
+.Following:hover{
+    transform: scale(1.1);
+}
+.msg{
+    height: 35px;
+    width: 120px;
+    border: 1px solid white;
+    background-color: transparent;
+    border-radius: 20px;
+    color: white;
+    margin-left: 30px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    transform: scale(1);
+}
+.msg:hover{
+    transform: scale(1.1);
+}
+.po-fo{
+    display: flex;
+    height: 30px;
+}
+.po-fo h3{
+    color: white;
+    font-size: 17px;
+}
+/* .bio{
+    margin-top: 20px;
+} */
+.Following {
+    background-color: #444;
+}
+.Follow {
+    background-color: #007bff;
+}
+.c-left{
+    width: 25%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+.c-right{
+    width: 75%;
+}
+.c-left ul{
+    list-style: none;
+}
+.c-left ul li a{
+    text-decoration: none;
+    color: white;
+}
+.c-left ul li{
+    margin: 30px;
+}
+.c-home a span{
+    margin-left: 20px;
+}
+#add i{
+    color: white;
+}
+#add{
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    border: 1px solid white;
+    background-color: transparent;
+    cursor: pointer;
+    transform: scale(1);
+    transition: transform 0.3s;
+    /* position: absolute;
+    top: 0px;
+    left: -50px; */
+}
+#add:hover{
+    transform: scale(1.1);
+}
+.add{
+    height: 40px;
+    width: 40px;
+    position: fixed;
+    top: 20px;
+    left: 12%;
+}
+.add-links button{
+    height: 30px;
+    width: 100px;
+    border: none;
+    color: white;
+    background-color: transparent;
+    margin-top: 5px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    transform: scale(1);
+}
+.add-links button:hover{
+    transform: scale(1.1);
+}
+.add-links{
+    height: 80px;
+    width: 100px;
+    border: 1px solid white;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-left: 20px;
+    /* width: 0; */
+    /* transition: scale 0.3s; */
+    display: none;
+    /* transform: scale(0); */
+    /* scale: 0; */
+}
+.add-c-btn{
+    height: 35px;
+    width: 120px;
+    border-radius: 20px;
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    background-color: transparent;
+    margin-top: 20px;
+}
+.add-c{
+    background-color: rgba(0, 0, 0, 0.3);
+    text-align: center;
+    /* gap: 3; */
+    height: 40vh;
+    width: 80vh;
+    border-radius: 30px;
+    position: absolute;
+    top: 20%;
+    left: 40%;
+    display: none;
+}
+.add-c h4, h5{
+    margin: 20px 0px;
+}
+.add-c h4{
+    margin-top: 20px;
+}
+.btn-class{
+    width: 100%;
+    height: 50px;
+    border: none;
+    background-color: transparent;
+    color: white;
+    font-size: 16px;
+    text-align: left;
+    display: flex;
+    cursor: pointer;
+    margin: 0px 0px;
+}
+.btn-class:hover{
+    background-color: rgba(255, 255, 255, 0.15);
+}
+.btn-class img{
+    height: 30px;
+    width: 30px;
+    border: 1px solid white;
+    border-radius: 50%;
+    margin-left: 30px;
+}
+.btn-class h4{
+    margin-top: 10px;
+    margin-left: 20px;
+}
+/* .chat-list{
+    z-index: 100;
+} */
+.s-right{
+    height: 30vh;
+    width: 30%;
+    text-align: center;
+    margin: 20vh 25%;
+}
+.s-right h2{
+    font-size: 30px;
+}
+.s-right{
+    font-size: 20px;
+}
+.c-right{
+    width: 95%;
+    height: 100vh;
+    margin-left: 20%;
+}
+.c-right h2{
+    margin: 30px;
+    font-size: 30px;
+}
+.createp{
+    height: 40px;
+    width: 150px;
+    background-color: transparent;
+    border: 1px solid white;
+    border-radius: 10px;
+    color: white;
+    font-size: 17px;
+    margin-left: 30px;
+    cursor: pointer;
+}
+.c-post-s{
+    width: 30%;
+    height: 50vh;
+    position: absolute;
+    top: 20vh;
+    left: 35%;
+    text-align: center;
+    background: linear-gradient(to right, rgb(116, 0, 158), rgb(34, 0, 85), rgb(0, 159, 180));
+    border-radius: 30px;
+    display: none;
+    border: 1px solid white;
+}
+.c-post-s h3, h4{
+    margin: 13px 0px;
+}
+.c-post-s textarea{
+    height: 80px;
+    width: 300px;
+    color: white;
+    border-radius: 20px;
+    background-color: transparent;
+    border: 1px solid white;
+    padding: 10px;
+}
+.c-post-s button{
+    height: 30px;
+    width: 120px;
+    background-color: transparent;
+    color: white;
+    border-radius: 10px;
+    border: 1px solid white;
+    margin-top: 20px;
+    transition: transform 0.3s;
+    transform: scale(1);
+    cursor: pointer;
+}
+.c-post-s button:hover{
+    transform: scale(1.1);
+}
+.p-btn{
+    height: 60px;
+    width: 95%;
+    border-radius: 0px 10px 10px 0px;
+    border: 1px solid white;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    text-align: left;
+    margin-top: 15px;
+    cursor: pointer;
+}
+.p-btn img{
+    height: 40px;
+    margin-left: 20px;
+    border-radius: 5px;
+    margin-right: 20px;
+}
+.p-con{
+    text-align: center;
+}
+.p-sno{
+    margin-left: 10px;
+    /* margin-bottom: 20px; */
+}
+/* .capt{
+    margin-bottom: 10px;
+} */
+.post-box{
+    width: 50%;
+    margin-left: 25%;
+    /* text-align: center; */
+    background-color: rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.post-box img{
+    width: 90%;
+    margin-left: 5%;
+    border-radius: 20px;
+}
+.post-box h3{
+    /* margin-bottom: 20px; */
+    font-size: 12px;
+    display: flex;
+}
+.posts{
+    margin-top: 100px;
+}
+.up{
+    height: 40px !important;
+    width: 40px !important;
+    border-radius: 50%;
+    margin-top: 20px;
+}
+.nameoup{
+    font-size: 15px;
+    margin-top: 0px;
+    /* width: 20%; */
+    margin-bottom: 40px;
+    /* padding-top: 50px; */
+    margin-left: 40px;
+}
+.nameoup span{
+    margin-left: 20px;
+    padding-top: 30px;
+    margin-right: 30px;
+}
+.nameoup span b{
+    font-size: 15px;
+    margin-right: 10px;
+}
+.nameoup span a{
+    text-decoration: none;
+    color: white;
+}
+.icons{
+    margin-top: 20px;
+    padding-bottom: 20px;
+}
+.icons i{
+    margin-left: 19%;
+    /* font-size: 12px;
+    font-family: 'Ubuntu', sans-serif; */
+}
+.probtnop ul{
+    list-style: none;
+}
+.probtnop ul li a{
+    text-decoration: none;
+    color: white;
+}
+.probtnop ul li{
+    margin-top: 15px;
+}
+.probtnop{
+    height: 100px;
+    width: 120px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 80px;
+    right: 80px;
+    border-radius: 20px;
+    display: none;
+}
+.comm{
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 48vh;
+    height: 80vh;
+    /* background-color: rgb(0, 0, 0); */
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 20px 0px 0px 0px;
+    display: none;
+}
+.comadder{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 50vh;
+}
+.comadder input{
+    width: 65%;
+    margin: 10px 30px;
+    margin-right: 20px !important;
+    height: 40px;
+    /* width: ; */
+    padding: 3px;
+    border-radius: 10px;
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+}
+.comadder button{
+    width: 10%;
+    height: 23px;
+    border-radius: 5px;
+    border: 1px solid white;
+    color: white;
+    background-color: transparent;
+}
+.name-plate{
+    height: 80px;
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 18%;
+    width: 100%;
+    /* background-color: red; */
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 0px 0px 0px 20px;
+}
+.name-plate img{
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid white;
+    margin: 20px;
+}
+.name-plate h4{
+    margin-top: 30px;
+}
+.sendmsg{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    /* background-color: red; */
+    background-color: rgba(0, 0, 0, 0.3);
+    width: 82%;
+    height: 100px;
+    border-radius: 20px 0px 0px 0px;
+}
+.sendmsg input{
+    width: 85%;
+    height: 40px;
+    border-radius: 20px;
+    border: 1px solid white;
+    margin: 20px;
+    color: white;
+    background-color: transparent;
+    padding: 5px;
+}
+.sendmsg button{
+    width: 5%;
+    height: 40px;
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 20px;
+}
+.messages{
+    margin-top: 120px;
+    margin-bottom: 150px;
+    height: 70vh;
+    overflow: scroll;
+    overflow-x: hidden;
+    /* scrollbar-width: 5px; */
+}
+.c-left{
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 17%;
+}
+.add-c{
+    z-index: 20;
+}
+#cross{
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background-color: transparent;
+    color: white;
+    height: 20px;
+    width: 20px;
+    border: none;
+    display: none;
+}
+@media (max-width: 1116px)
+{
+    .c-left{
+        display: block;
+        width: 100%;
+    }
+    .c-right{
+        display: none;
+        /* width: 0%; */
+    }
+    .add{
+        position: absolute;
+        left: 80%;
+    }
+    #cross{
+        display: block;
+    }
+}

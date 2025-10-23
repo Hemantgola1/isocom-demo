@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>ISocom - Sign Up</title>
+</head>
+<body>
+    <div class="containersignup">
+        <div class="text">
+            <h2>ISocom</h2>
+            <h3>Sign Up</h3>
+        </div>
+        <div class="form">
+            <form action="/signup" method="post" enctype="multipart/form-data">
+                <!-- <label for="email"> Enter your Email</label> -->
+                <input type="email" name="email" id="email" placeholder="Enter Your Email" required><br>
+                <div class="line"></div>
+                <input type="text" name="username" id="password" placeholder="Create Username" required><br>
+                <div class="line"></div>
+                <input type="password" name="password" id="password" placeholder="Create a  Password" required><br>
+                <div class="line"></div>
+                <input type="password" name="cpassword" id="password" placeholder="Confirm Password" required><br>
+                <div class="line"></div>
+                <select name="gender" id="" required>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Others</option>
+                </select><br>
+                <div class="line"></div>
+                <h4>Choose Profile Photo</h4>
+                <input type="file" name="profile_photo" id="profile">
+                <div class="line"></div>
+                <input type="date" name="dob" id="password" required><br>
+                <div class="line"></div>
+                <h4 class="message">{{message}}</h4>
+                <button type="submit">Sign Up</button>
+                <h4 class="nothave">Have One? <a href="/">Login</a></h4>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

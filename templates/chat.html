@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <title>ISocom - Chat</title>
+</head>
+
+<body>
+    <div class="main">
+        <div class="c-left" id="lmess">
+            <ul>
+                <li class="c-home"><a href="/home"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+                <li>Chats</li>
+
+                {% for contact in the_chat %}
+                <!-- add a data-email attribute for click -->
+                <button class="btn-class contact-btn" data-email="{{ contact.the_username }}"
+                    data-display="{{ contact.chat_user }}"
+                    onclick="showContact('{{contact.chat_user}}', '{{contact.mainuser}}')">
+                    <img src="{{ contact.mainuser }}" alt="profile" />
+                    <h4>{{ contact.chat_user }}</h4>
+                </button>
+                {% endfor %}
+            </ul>
+
+            <div class="add">
+                <button id="add" onclick="openAdd()"><i class="fa-solid fa-plus"></i></button>
+                <div class="add-links" id="add-links">
+                    <button id="add-con" onclick="addCon()">Add Contacts</button>
+                    <button id="cr-gr">Create Group</button>
+                </div>
+            </div>
+
+            <div class="add-c" id="add-c">
+                <form action="/chat" method="post">
+                    <h4>Add a Contact</h4>
+                    <h5>Enter Name</h5>
+                    <input type="text" name="thename" placeholder="Enter Name" class="searchid" />
+                    <h5>Enter Email</h5>
+                    <input type="email" name="ename" placeholder="Enter Email" class="searchid" />
+                    <br />
+                    <button type="submit" class="add-c-btn">Add</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="c-right" id="rmess">
+            <div class="name-plate">
+                <img id="profile-pic" src="" alt="" class="dp" />
+                <h4 id="contact-name">Select a contact</h4>
+                <button id="cross" onclick="closeChat()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+            <div class="sendmsg" style="display:flex; gap:8px; margin-top:10px;">
+                <input type="text" id="message-input" placeholder="Message" style="flex:1; padding:8px;" />
+                <button id="msbtn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/049b195a91.js" crossorigin="anonymous"></script>
+
+    <!-- ✅ Load Socket.IO (only once, no integrity or crossorigin) -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <!-- Pass current user email -->
+    <script>
+        const CURRENT_USER_EMAIL = "{{ session.get('user') }}";
+    </script>
+
+    <!-- Your main chat logic -->
+    <script src="/static/js/chat.js"></script>
+    <script src="/static/js/script.js"></script>
+
+    <script>
+        function showContact(name, imgSrc) {
+            if (window.matchMedia("(max-width: 1116px)").matches)
+            {
+                document.getElementById("contact-name").textContent = name;
+                document.getElementById("profile-pic").src = imgSrc;
+                document.getElementById("lmess").style.display = "none";
+                document.getElementById("rmess").style.display = "block";
+                document.getElementById("rmess").style.width = "100%";
+                document.querySelector(".name-plate").style.width = "100%";
+                document.querySelector(".name-plate").style.position = "fixed";
+                document.querySelector(".name-plate").style.top = "0";
+                document.querySelector(".name-plate").style.left = "0";
+                document.querySelector(".sendmsg").style.width = "100%";
+                document.querySelector(".sendmsg").style.position = "fixed";
+                document.querySelector(".sendmsg").style.bottom = "0";
+                document.querySelector(".sendmsg").style.left = "0";
+            }
+            else
+            {
+                document.getElementById("contact-name").textContent = name;
+                document.getElementById("profile-pic").src = imgSrc;
+            }
+        }
+    </script>
+
+    <!-- <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script> -->
+
+</body>
+<!-- Load Socket.IO (only once) -->
+
+
+</html>

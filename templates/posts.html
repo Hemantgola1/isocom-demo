@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>ISocom - Posts</title>
+</head>
+
+<body>
+    <div class="main">
+        <div class="left">
+            <div class="bar">
+                <ul>
+                    <li class="menu" id="menu"><i class="fa-solid fa-bars"></i><span></span></li>
+                    <li><a href="/home"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+                    <li><a href="/chat"><i class="fa-solid fa-comment"></i><span>Chat</span></a></li>
+                    <li><a href="/profile"><i class="fa-solid fa-user"></i><span>Profile</span></a></li>
+                    <li><a href="/posts"><i class="fa-solid fa-camera"></i><span>Posts</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-video"></i><span>Videos</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-film"></i><span>Shorts</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+                    <li><a href="/home"><i class="fa-solid fa-user-group"></i><span>Friends</span></a></li>
+                    <li><a href="/studio"><i class="fa-solid fa-plus"></i><span>Create</span></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="right">
+            <div class="nav">
+                <div class="nav-list">
+                    <ul>
+                        <li class="theLogo"><a href="/home">ISocom</a></li>
+                        <form action="/search" method="get">
+                            <input type="text" placeholder="Search" name="query" id="searchinp">
+                        </form>
+                        <li id="searchbtn"><i class="fa-solid fa-magnifying-glass"></i></li>
+                        <li><a href="/chat"><i class="fa-solid fa-comment"></i></a></li>
+                        <li><a href="/home"><i class="fa-solid fa-bell"></i></a></li>
+                        <li class="profile_photo" id="profile"><img src="{{user.profile_url}}" alt=""></li>
+                        <li class="name">{{user.username}}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="idsearcher" id="idsearch">
+                <!-- <i class="fa-solid fa-arrow-right"></i>s -->
+                <h4>Search IDs</h4>
+                <input type="text" placeholder="Search" id="searchid" class="searchid">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <div class="posts">
+                {% for post in mainpost %}
+                <div class="post-box">
+                    <!-- <div class="post-header"> -->
+                    <h3 class="nameoup">
+                        <img class="up" src="{{post.up.profile_url}}" alt="">
+                        <span class="caption"><a href="/@{{post.up.username}}/home"><b>{{post.up.username}}</b></a> {{post.thepost.caption}}</span>
+                    </h3>
+                    <!-- </div> -->
+                    <img src="{{post.thepost.image}}" alt="">
+                    <div class="icons">
+                        <i class="fa-solid fa-thumbs-up"></i><span> Likes</span>
+                        <i class="fa-solid fa-thumbs-down"></i>
+                        <i class="fa-solid fa-comments" onclick="acbar()"></i><span> Comments</span>
+                    </div>
+                </div>
+
+                {% endfor %}
+            </div>
+        </div>
+        <div class="comm" id="comm">
+            <div class="comadder" id="comadder">
+                <input type="text" placeholder="Add your Comments" id="">
+                <button onclick="addcomm()"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://kit.fontawesome.com/049b195a91.js" crossorigin="anonymous"></script>
+<script src="/static/js/script.js"></script>
+
+</html>
